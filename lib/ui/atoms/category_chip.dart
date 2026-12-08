@@ -15,16 +15,29 @@ class CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final activeColor = isDark ? FacultyTheme.darkOrange : FacultyTheme.primaryNavy;
+    final inactiveBg = isDark ? FacultyTheme.darkCard : Colors.white;
+    final inactiveBorder = isDark ? FacultyTheme.darkBorder : Colors.grey.shade300;
+    final inactiveText = isDark ? const Color(0xFFD1D5DB) : Colors.black87;
+
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
       onSelected: (_) => onTap(),
-      selectedColor: FacultyTheme.primaryNavy,
+      selectedColor: activeColor,
+      backgroundColor: inactiveBg,
+      checkmarkColor: isDark ? const Color(0xFF141414) : Colors.white,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : Colors.black87,
-        fontWeight: FontWeight.w500,
+        color: isSelected
+            ? (isDark ? const Color(0xFF141414) : Colors.white)
+            : inactiveText,
+        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
       ),
-      backgroundColor: Colors.white,
+      side: BorderSide(
+        color: isSelected ? activeColor : inactiveBorder,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     );
   }
 }

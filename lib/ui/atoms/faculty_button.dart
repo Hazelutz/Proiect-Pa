@@ -3,8 +3,8 @@ import '../../theme/faculty_theme.dart';
 
 class FacultyButton extends StatelessWidget {
   final String label;
+  final VoidCallback? onPressed;
   final IconData? icon;
-  final VoidCallback onPressed;
   final bool isOutlined;
 
   const FacultyButton({
@@ -17,27 +17,39 @@ class FacultyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = ElevatedButton.styleFrom(
-      backgroundColor: isOutlined ? Colors.white : FacultyTheme.primaryNavy,
-      foregroundColor: isOutlined ? FacultyTheme.primaryNavy : Colors.white,
-      side: isOutlined ? const BorderSide(color: FacultyTheme.primaryNavy) : null,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-    );
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? FacultyTheme.darkOrange : FacultyTheme.primaryNavy;
+    final onAccent = isDark ? const Color(0xFF141414) : Colors.white;
 
-    if (icon != null) {
-      return ElevatedButton.icon(
-        onPressed: onPressed,
-        icon: Icon(icon, size: 18),
-        label: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+    final style = isOutlined
+        ? OutlinedButton.styleFrom(
+            foregroundColor: accent,
+            side: BorderSide(color: accent, width: 1.4),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          )
+        : ElevatedButton.styleFrom(
+            backgroundColor: accent,
+            foregroundColor: onAccent,
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          );
+
+    if (isOutlined) {
+      return OutlinedButton.icon(
         style: style,
+        onPressed: onPressed,
+        icon: icon != null ? Icon(icon, size: 18) : const SizedBox.shrink(),
+        label: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
       );
     }
 
-    return ElevatedButton(
-      onPressed: onPressed,
+    return ElevatedButton.icon(
       style: style,
-      child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+      onPressed: onPressed,
+      icon: icon != null ? Icon(icon, size: 18) : const SizedBox.shrink(),
+      label: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
     );
   }
 }

@@ -1,36 +1,40 @@
 import 'package:flutter/material.dart';
+import '../../theme/faculty_theme.dart';
 
 class FacultyInput extends StatelessWidget {
+  final TextEditingController controller;
   final String label;
   final String hint;
   final IconData icon;
-  final int maxLines;
+  final bool obscureText;
+  final String? Function(String?)? validator;
 
   const FacultyInput({
     super.key,
+    required this.controller,
     required this.label,
     required this.hint,
     required this.icon,
-    this.maxLines = 1,
+    this.obscureText = false,
+    this.validator,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return TextFormField(
-      maxLines: maxLines,
+      controller: controller,
+      obscureText: obscureText,
+      validator: validator,
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: isDark ? FacultyTheme.darkSurface : Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: Colors.grey.shade300),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
     );

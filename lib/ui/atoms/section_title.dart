@@ -8,18 +8,31 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accentBar = isDark ? FacultyTheme.darkOrange : FacultyTheme.accentGold;
+    final textColor = isDark ? Colors.white : FacultyTheme.primaryNavy;
+
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Container(width: 4, height: 18, color: FacultyTheme.accentGold),
+          Container(
+            width: 4,
+            height: 20,
+            decoration: BoxDecoration(
+              color: accentBar,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
           const SizedBox(width: 8),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: FacultyTheme.primaryNavy,
+          Expanded(
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: textColor,
+              ),
             ),
           ),
         ],

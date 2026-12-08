@@ -1,46 +1,56 @@
 import 'package:flutter/material.dart';
-import '../../theme/faculty_theme.dart';
+import '../../config/app_settings.dart';
 
-class MainNavTemplate extends StatefulWidget {
+class MainNavTemplate extends StatelessWidget {
+  final bool isAdmin;
+  final int currentIndex;
+  final ValueChanged<int> onTabChanged;
   final List<Widget> pages;
 
-  const MainNavTemplate({super.key, required this.pages});
-
-  @override
-  State<MainNavTemplate> createState() => _MainNavTemplateState();
-}
-
-class _MainNavTemplateState extends State<MainNavTemplate> {
-  int _index = 0;
+  const MainNavTemplate({
+    super.key,
+    required this.isAdmin,
+    required this.currentIndex,
+    required this.onTabChanged,
+    required this.pages,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final s = AppSettings.instance;
+    final safeIndex = currentIndex >= pages.length ? 0 : currentIndex;
+
     return Scaffold(
-      body: widget.pages[_index],
+      body: IndexedStack(
+        index: safeIndex,
+        children: pages,
+      ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        indicatorColor: FacultyTheme.primaryNavy.withValues(alpha: 0.15),
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
+        selectedIndex: safeIndex,
+        onDestinationSelected: onTabChanged,
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore, color: FacultyTheme.primaryNavy),
-            label: 'Evenimente',
+            icon: const Icon(Icons.explore_outlined),
+            selectedIcon: const Icon(Icons.explore),
+            label: s.tr('Evenimente', 'Events'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.add_circle_outline),
-            selectedIcon: Icon(Icons.add_circle, color: FacultyTheme.primaryNavy),
-            label: 'Organizează',
+            icon: const Icon(Icons.add_circle_outline),
+            selectedIcon: const Icon(Icons.add_circle),
+            label: isAdmin
+                ? s.tr('Adaugă', 'Add')
+                : s.tr('Organizează', 'Organize'),
           ),
+          if (isAdmin)
+            NavigationDestination(
+              icon: const Icon(Icons.checklist_outlined),
+              selectedIcon: const Icon(Icons.checklist),
+              label: s.tr('Administrare', 'Admin'),
+            ),
           NavigationDestination(
-            icon: Icon(Icons.fact_check_outlined),
-            selectedIcon: Icon(Icons.fact_check, color: FacultyTheme.primaryNavy),
-            label: 'Prezență',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person, color: FacultyTheme.primaryNavy),
-            label: 'Cont',
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: s.tr('Cont', 'Account'),
           ),
         ],
       ),

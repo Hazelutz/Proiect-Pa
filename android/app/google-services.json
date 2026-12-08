@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "838994228857",
+    "project_id": "evenimente-unitbv",
+    "storage_bucket": "evenimente-unitbv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:838994228857:android:0f70f13d3b2893442346a8",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7pZ--AmohZb3gQgFGbBMhgokSN2iO8kc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
